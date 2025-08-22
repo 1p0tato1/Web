@@ -1,0 +1,7 @@
+# Règles pour tous les robots
+User-agent: *
+Allow: /
+Allow: /about.html
+
+# Emplacement du sitemap
+Sitemap: https://klarkifou-project.alwaysdata.net/sitemap.xml

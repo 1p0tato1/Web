@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Klarkifou - Testez votre sagesse !</title>
+    <meta name="description" content="Testez vos connaissances sur l'univers de Klarkifou avec notre quiz interactif. Découvrez si vous êtes un véritable maître de la sagesse Klarkifou !">
+    <meta name="keywords" content="Klarkifou, quiz, sagesse, test de connaissances, humour">
+    <meta property="og:title" content="Quiz Klarkifou - Êtes-vous un maître de la sagesse ?">
+    <meta property="og:description" content="Participez au quiz Klarkifou et découvrez votre niveau de sagesse !">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="canonical" href="https://leklarkifou.com/quiz.html" />
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzYzMDcwNyIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMjAiPks8L3RleHQ+PC9zdmc+">
+</head>
+<body class="quiz-page">
+    <header>
+        <h1><a href="index.html">Klarkifou</a></h1>
+        <nav class="menu">
+            <a href="index.html">Accueil</a>
+            <a href="jeu.html">Jouer</a>
+            <a href="quiz.html" class="active">Quiz</a>
+            <a href="buzz.html">Buzz</a>
+            <a href="apropos.html">À propos</a>
+        </nav>
+    </header>
+
+    <main>
+        <nav class="page-nav">
+            <a href="#quiz-intro">Introduction</a> |
+            <a href="#quiz-game">Quiz</a> |
+            <a href="#quiz-hall">Temple de la Sagesse</a>
+        </nav>
+
+        <section id="quiz-intro" class="quiz-intro">
+            <h2>Bienvenue au Quiz Klarkifou</h2>
+            <p>Êtes-vous prêt à tester votre connaissance de l'univers Klarkifou ? Plongez dans ce quiz déjanté et découvrez si vous êtes un véritable disciple de la sagesse Klarkifienne !</p>
+            <div class="quiz-features">
+                <div class="feature">
+                    <h3>🎯 4 Questions Uniques</h3>
+                    <p>Des questions soigneusement choisies pour tester votre sagesse</p>
+                </div>
+                <div class="feature">
+                    <h3>🌟 Score Instantané</h3>
+                    <p>Découvrez immédiatement votre niveau de maîtrise</p>
+                </div>
+                <div class="feature">
+                    <h3>🎮 Rejouable</h3>
+                    <p>Revenez autant de fois que vous le souhaitez pour vous améliorer</p>
+                </div>
+            </div>
+            <a href="#quiz-game" class="start-button">Commencer le Quiz</a>
+        </section>
+
+        <section id="quiz-game" class="klarkifou-quiz">
+            <h2>Devinettes Klarkifou</h2>
+            <div id="quiz-container">
+                <p id="question"></p>
+                <div id="options" class="options-container"></div>
+                <p id="result" class="result-message"></p>
+                <button id="next-question" onclick="nextQuestion()">Question suivante</button>
+            </div>
+        </section>
+
+        <section id="quiz-hall" class="wisdom-hall">
+            <h2>Temple de la Sagesse Klarkifou</h2>
+            <div class="wisdom-cards">
+                <div class="wisdom-card">
+                    <h3>🥉 Apprenti Klarkifou</h3>
+                    <p>0-1 bonnes réponses</p>
+                    <p>"Le chemin de la sagesse commence par l'acceptation de ne pas tout savoir."</p>
+                </div>
+                <div class="wisdom-card">
+                    <h3>🥈 Disciple Klarkifou</h3>
+                    <p>2-3 bonnes réponses</p>
+                    <p>"La sagesse grandit comme une pizza : couche par couche."</p>
+                </div>
+                <div class="wisdom-card">
+                    <h3>🥇 Maître Klarkifou</h3>
+                    <p>4 bonnes réponses</p>
+                    <p>"Tu as atteint l'illumination Klarkifienne !"</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 - Fayala & Farge : Klarkifou - Le Temple Officiel de Klarkifou</p>
+        <nav class="footer-nav">
+            <a href="index.html">Accueil</a> |
+            <a href="jeu.html">Jouer</a> |
+            <a href="quiz.html">Quiz</a> |
+            <a href="buzz.html">Buzz</a> |
+            <a href="apropos.html">À propos</a>
+        </nav>
+    </footer>
+
+    <script>
+    const quizData = [
+        {
+            question: "Quelle est la boisson préférée de Klarkifou ?",
+            options: ["Café", "Thé", "Jus de citron", "Potion magique"],
+            correct: 0
+        },
+        {
+            question: "Quel est le langage de programmation préféré de Klarkifou ?",
+            options: ["Python", "JavaScript", "Le langage des emojis", "HTML++"],
+            correct: 2
+        },
+        {
+            question: "Où Klarkifou médite-t-il le mieux ?",
+            options: ["Dans un jardin zen", "Sur une pizza", "En codant", "Dans les bugs"],
+            correct: 1
+        },
+        {
+            question: "Quel est le super pouvoir secret de Klarkifou ?",
+            options: ["Transformer les bugs en features", "Téléporter des pizzas", "Parler aux ordinateurs", "Tous les précédents"],
+            correct: 3
+        }
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.getElementById('options');
+        const resultEl = document.getElementById('result');
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function displayQuestion() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionEl.textContent = currentQuestion.question;
+            optionsEl.innerHTML = '';
+            
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('quiz-option');
+                button.onclick = () => checkAnswer(index);
+                optionsEl.appendChild(button);
+            });
+
+            resultEl.textContent = '';
+            document.getElementById('next-question').style.display = 'none';
+        }
+
+        function checkAnswer(selectedIndex) {
+            const currentQuestion = quizData[currentQuestionIndex];
+            const buttons = optionsEl.getElementsByTagName('button');
+            
+            for (let button of buttons) {
+                button.disabled = true;
+            }
+
+            if (selectedIndex === currentQuestion.correct) {
+                resultEl.textContent = '🎉 Bravo ! Tu es un vrai Klarkifou !';
+                score++;
+            } else {
+                resultEl.textContent = '😅 Pas tout à fait... La sagesse de Klarkifou viendra avec le temps !';
+            }
+
+            document.getElementById('next-question').style.display = 'block';
+        }
+
+        window.nextQuestion = function() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex >= quizData.length) {
+                questionEl.textContent = `Quiz terminé ! Score final : ${score}/${quizData.length}`;
+                optionsEl.innerHTML = '';
+                resultEl.textContent = score === quizData.length ? 
+                    '🌟 Tu es un maître Klarkifou !' : 
+                    '👍 Continue de t\'entraîner dans la voie de Klarkifou !';
+                document.getElementById('next-question').style.display = 'none';
+                
+                // Ajouter un bouton pour recommencer
+                const restartButton = document.createElement('button');
+                restartButton.textContent = 'Recommencer le Quiz';
+                restartButton.onclick = () => {
+                    currentQuestionIndex = 0;
+                    score = 0;
+                    displayQuestion();
+                };
+                restartButton.classList.add('start-button');
+                optionsEl.appendChild(restartButton);
+                return;
+            }
+            displayQuestion();
+        };
+
+        // Démarrer le quiz
+        displayQuestion();
+    });</script>
+</body>
+</html>

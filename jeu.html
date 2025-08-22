@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jouer - Klarkifou : Citations et Phrases Cultes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="canonical" href="https://leklarkifou.com/jeu.html" />
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIgZmlsbD0iIzYzMDcwNyIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMjAiPks8L3RleHQ+PC9zdmc+">
+</head>
+<body class="game-page">
+    <header>
+        <h1>Klarkifou</h1>
+        <nav class="menu">
+            <a href="index.html">Accueil</a>
+            <a href="jeu.html" class="active">Jouer</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="buzz.html">Buzz</a>
+            <a href="apropos.html">À propos</a>
+        </nav>
+    </header>
+
+    <main>
+        <nav class="game-nav">
+            <a href="#instructions">Instructions</a> |
+            <a href="#citations">Citations</a>
+        </nav>
+
+        <section id="instructions" class="instructions-section">
+            <h2>Comment jouer ?</h2>
+            <p>Cliquez n'importe où sur l'écran pour découvrir une nouvelle citation inspirante ou humoristique.</p>
+            <a href="#citations" class="start-button">Commencer</a>
+        </section>
+
+        <section id="citations" class="citations-section">
+            <div id="phrase" class="phrase"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2025 - Fayala & Farge : Klarkifou - Le Temple Officiel de Klarkifou</p>
+        <nav class="footer-nav">
+            <a href="index.html">Accueil</a> |
+            <a href="jeu.html">Jouer</a> |
+            <a href="quiz.html">Quiz</a> |
+            <a href="buzz.html">Buzz</a> |
+            <a href="apropos.html">À propos</a>
+        </nav>
+    </footer>
+
+    <script>
+    const phrases = [
+        "Si tu ne comprends pas, demande à Klarkifou.",
+        "Si la vie te donne des citrons, fais-en une pizza !",
+        "La sagesse selon moi : pourquoi faire aujourd'hui ce qu'on peut reporter à 2087 ?",
+        "Je ne fais pas d'erreurs, je crée des fonctionnalités surprises.",
+        "Ma devise : Mangez des pizzas, codez des bugs, et que la force du café soit avec vous !",
+        "La gravité n'est qu'une suggestion de style CSS.",
+        "Le temps c'est de l'argent, je suis du platine !",
+        "Certains voient le verre à moitié vide, je le remplis de rires !",
+        "Les rêves sont gratuits, mais je suis inestimable.",
+        "La chance sourit aux audacieux, je fais un clin d'œil !",
+        "Quand je médite, les pensées font la fête."
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const phrase = document.getElementById('phrase');
+
+        function updatePhrase() {
+            const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            phrase.textContent = randomPhrase;
+        }
+
+        updatePhrase();
+        document.querySelector('.citations-section').addEventListener('click', updatePhrase);
+    });</script>
+</body>
+</html>
